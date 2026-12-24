@@ -1,10 +1,10 @@
 import { Post } from "../types/Post";
 import {
   SOCIAL_IMAGE_HEIGHT,
+  SOCIAL_IMAGE_URL,
   SOCIAL_IMAGE_WIDTH,
   getDateMetaDescription,
   getDateSummary,
-  getSocialImageUrl,
 } from "./seo";
 
 const makePost = (id: string, title: string, postType: Post["post_type"] = "news"): Post => ({
@@ -45,16 +45,10 @@ describe("date SEO content", () => {
   });
 });
 
-describe("social image URLs", () => {
-  it("uses exact 1200 by 630 share cards with page-specific context", () => {
+describe("social preview", () => {
+  it("uses the shared static archive screenshot", () => {
+    expect(SOCIAL_IMAGE_URL).toBe("https://www.reddit-time-machine.com/og.jpg");
     expect(SOCIAL_IMAGE_WIDTH).toBe(1200);
     expect(SOCIAL_IMAGE_HEIGHT).toBe(630);
-    expect(getSocialImageUrl()).toBe("https://www.reddit-time-machine.com/api/og?kind=home");
-    expect(getSocialImageUrl({ kind: "date", date: "2021-01-28" })).toBe(
-      "https://www.reddit-time-machine.com/api/og?kind=date&date=2021-01-28"
-    );
-    expect(getSocialImageUrl({ kind: "month", year: "2016", month: "11" })).toBe(
-      "https://www.reddit-time-machine.com/api/og?kind=month&year=2016&month=11"
-    );
   });
 });
