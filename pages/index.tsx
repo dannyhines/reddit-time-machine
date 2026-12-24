@@ -12,7 +12,7 @@ import { Divider, Spin } from "antd";
 import { getShortDateString } from "../utils/date-util";
 import FeaturedDates from "../components/FeaturedDates";
 import BestMemes from "../components/BestMemes";
-import { SITE_NAME, SOCIAL_IMAGE_HEIGHT, SOCIAL_IMAGE_WIDTH, SOCIAL_IMAGE_URL } from "../utils/seo";
+import { SITE_NAME, SOCIAL_IMAGE_ALT, SOCIAL_IMAGE_HEIGHT, SOCIAL_IMAGE_URL, SOCIAL_IMAGE_WIDTH } from "../utils/seo";
 
 const title = "Reddit Time Machine - Explore a day in internet history";
 const description = `Explore Reddit history with Reddit Time Machine. See the most up-voted news, pictures, and memes on any day in the Reddit archive.`;
@@ -57,7 +57,7 @@ const Home: NextPage<HomeProps> = ({ initialDate }) => {
         <meta property='og:image' content={SOCIAL_IMAGE_URL} />
         <meta property='og:image:width' content={String(SOCIAL_IMAGE_WIDTH)} />
         <meta property='og:image:height' content={String(SOCIAL_IMAGE_HEIGHT)} />
-        <meta property='og:image:alt' content='Reddit Time Machine home page' />
+        <meta property='og:image:alt' content={SOCIAL_IMAGE_ALT} />
         <meta property='og:author' content='Danny Hines' />
 
         <meta name='twitter:card' content='summary_large_image' />
@@ -65,6 +65,7 @@ const Home: NextPage<HomeProps> = ({ initialDate }) => {
         <meta name='twitter:title' content={title} />
         <meta name='twitter:description' content={description} />
         <meta name='twitter:image' content={SOCIAL_IMAGE_URL} />
+        <meta name='twitter:image:alt' content={SOCIAL_IMAGE_ALT} />
       </Head>
 
       <Header />

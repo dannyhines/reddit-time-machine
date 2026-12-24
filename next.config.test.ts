@@ -5,6 +5,11 @@ describe("legacy URL redirects", () => {
     await expect(nextConfig.redirects()).resolves.toEqual(
       expect.arrayContaining([
         {
+          source: "/api/og",
+          destination: "/og.jpg",
+          permanent: true,
+        },
+        {
           source: "/r/:path*",
           destination: "https://www.reddit.com/r/:path*",
           permanent: true,
